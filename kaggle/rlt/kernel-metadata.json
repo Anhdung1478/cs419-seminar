@@ -1,0 +1,15 @@
+{
+  "id": "anhdung147/rlt-train",
+  "title": "rlt-train",
+  "code_file": "rlt_job.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["anhdung147/rlt-runs", "anhdung147/rlt-code"],
+  "competition_sources": [],
+  "kernel_sources": ["anhdung147/rlt-rankllama", "anhdung147/rlt-rankllama-b", "anhdung147/rlt-monot5", "anhdung147/rlt-features"],
+  "model_sources": []
+}

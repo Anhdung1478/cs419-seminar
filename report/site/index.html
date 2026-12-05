@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLT Reproduction Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a research bulletin for teammates, finding first, calm and exact
+   IDEA a central-bank bulletin: ruled figure columns, one deep teal, charts that state their finding
+   PICTURE 184 reproduced results plotted against the paper, all sitting on the diagonal
+   COLOUR white / ink #14161a / deep teal #0b5d63 accent; night #0d1416; data blue, orange, violet (validated)
+   TYPE Libre Caslon Text for titles and big figures, Inter for text
+   LAYOUT summary across the top; chart two-thirds + ruled checks one-third; four limitation chains; notebook table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--ink2:light-dark(#4b5258,#a9b3b5);--rule:light-dark(#d9dcdf,#2a3537);--tint:light-dark(#f1f6f6,#132022);--acc:light-dark(#0b5d63,#6cc3c9);--c1:light-dark(#2a78d6,#3987e5);--c2:light-dark(#eb6834,#d95926);--c3:light-dark(#6250d6,#9085e9);--band:light-dark(#e9eceb,#1c2a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);margin:0 0 18px}
+h2{font-size:clamp(26px,3vw,34px);margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lead{font-size:17px;max-width:78ch}
+.top{border-bottom:1px solid var(--rule)}
+.meta{color:var(--ink2);font-size:14px;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:2px solid var(--ink);margin-top:22px}
+.figs div{padding:12px 14px 10px 0;border-bottom:1px solid var(--rule)}
+.big{font-size:clamp(26px,3vw,34px);display:block;font-variant-numeric:tabular-nums}
+.figs small{color:var(--ink2);font-size:13.5px;display:block;line-height:1.35}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:22px;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none;text-decoration:none;color:var(--ink2)}.scroll a:hover{color:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.s{min-height:250px}
+svg text{font:13px Inter,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ruled{border-top:2px solid var(--ink)}
+.ruled .r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;align-items:baseline}
+.ruled .r b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ruled .r span:last-child{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ruled .h{font-size:13px;color:var(--ink2)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:6px 0 4px}
+.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px 32px;margin-top:8px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 20px;border:1px solid var(--rule)}
+.flow div{padding:12px 14px;border-right:1px solid var(--rule);font-size:14.5px}
+.flow div:last-child{border-right:0}.flow b{display:block;font-size:15px}
+.flow .on{background:var(--tint)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:7px 10px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lim{border-top:2px solid var(--ink);padding-top:18px;margin-top:34px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:14px 0 18px;border:1px solid var(--rule)}
+.chain section{padding:14px 16px;border-right:1px solid var(--rule);font-size:15px}
+.chain section:last-child{border-right:0;background:var(--tint)}
+.chain h4{margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--acc)}
+.chain p{margin:0 0 8px}
+.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.nb{font-size:14px;color:var(--ink2)}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars .trk{position:relative;height:18px;background:var(--band)}
+.bars .bar{position:absolute;top:0;bottom:0}
+.bars .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.bars .w{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars h4{margin:14px 0 4px;font-size:14px}
+footer{color:var(--ink2);font-size:14px}
+@media(max-width:900px){.split,.res{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.chain section:nth-child(2){border-right:0}.chain section:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){.flow,.chain{grid-template-columns:minmax(0,1fr)}.flow div,.chain section{border-right:0;border-bottom:1px solid var(--rule)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--ink2)}.stack tr{border-bottom:1px solid var(--rule)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}.fig{min-height:320px}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<p class="meta">CS419 seminar · reproduction and extension of Meng et al., <i>Ranked List Truncation for Large Language Model-based Re-Ranking</i>, SIGIR 2024</p>
+<h1>We reproduced the paper exactly; its learned cut-offs turn out to be unstable</h1>
+<p class="lead"><b>Summary.</b> The paper asks whether a per-query cut-off can decide how many retrieved passages an expensive LLM re-ranker (RankLLaMA-7B) should read. It compares 8 truncation methods across 3 retrievers on TREC DL19/DL20.</p>
+<p class="lead">We re-ran all 4 of its result tables on free Kaggle GPUs: 184 of their 190 rows, leaving out LeCut's 6.</p>
+<ul class="lead">
+<li><b>Exact matches:</b> retrieval, re-ranking, labels and every non-learned method are identical to the paper.</li>
+<li><b>Learned methods:</b> within 0.002–0.007 nDCG@10.</li>
+<li><b>Limitations of the paper:</b> we found two.
+ <ul>
+  <li>Learned cut-offs swing with the random seed about as much as they differ from each other.</li>
+  <li>The cut-off uses no re-ranker signal. The paper names this as future work. We built it and it does not improve quality.</li>
+ </ul></li>
+<li><b>Beyond the paper:</b> the retrieval-score feature is used without normalisation, so trained models break when the retriever changes.</li>
+</ul>
+<div class="figs">
+ <div><span class="big">88 / 88</span><small>non-learned results identical to the paper</small></div>
+ <div><span class="big">≤ 0.007</span><small>mean nDCG@10 gap, learned methods (96 results)</small></div>
+ <div><span class="big">± 0.007</span><small>nDCG@10 spread from the random seed alone (E1)</small></div>
+ <div><span class="big">7 / 12</span><small>settings where the best learned method changes with the seed (E1)</small></div>
+ <div><span class="big">≈ 0</span><small>mean nDCG@10 change from the MonoT5 feature, 54 settings (E4)</small></div>
+</div>
+<div class="links">
+ <a href="https://dl.acm.org/doi/10.1145/3626772.3657864">Paper</a>
+ <a href="https://github.com/ChuanMeng/RLT4Reranking">Original code</a>
+ <a href="https://github.com/Anhdung1478/cs419-seminar/tree/reproduction">Our code: reproduction branch</a>
+ <a href="https://github.com/Anhdung1478/cs419-seminar/tree/extensions">Extensions branch</a>
+ <a href="#notebooks">All 17 Kaggle notebooks</a>
+</div>
+</div></header>
+
+<nav><div class="scroll"><a href="#paper">The paper</a><a href="#reproduction">Reproduction</a><a href="#limitations">Limitations</a><a href="#l2">Seed variance</a><a href="#l4">Re-ranker signal</a><a href="#l3">Beyond the paper: transfer</a><a href="#notebooks">Notebooks</a></div></nav>
+
+<section class="band" id="paper"><div class="wrap">
+<h2>The paper: choose the re-ranking depth per query, not once for all</h2>
+<p>LLM re-rankers are accurate but slow: RankLLaMA scored about 7 passages per second on a T4 in our runs, so re-ranking all 1,000 candidates costs about two minutes per query. Systems therefore re-rank a fixed top-k. Ranked list truncation (RLT) instead predicts a cut-off k for each query from the retrieved list, re-ranks only the top k, and keeps the rest in retrieval order.</p>
+<div class="flow">
+ <div><b>Retriever</b>BM25, SPLADE++ or RepLLaMA returns the top 1,000 with scores</div>
+ <div class="on"><b>RLT method</b>predicts a cut-off k for this query</div>
+ <div><b>LLM re-ranker</b>RankLLaMA or MonoT5 re-scores only the top k</div>
+ <div><b>Evaluation</b>nDCG@10 for quality, average k for cost</div>
+</div>
+<div class="cols">
+ <div><h3>What it compares</h3><p>Non-learned methods: fixed-k, greedy-k (the single best k on training queries), Surprise (score-distribution based) and an oracle upper bound. Learned methods: BiCut, Choppy, AttnCut and MtCut, trained on one TREC year (43 or 54 queries) and tested on the other.</p></div>
+ <div><h3>How the trade-off is learned</h3><p>Each position k gets an EET label combining the quality gain from re-ranking the top k with a cost term e<sup>αk</sup>. β=0 values quality only; β=1 and β=2 push the cut-off earlier.</p></div>
+ <div><h3>What it concludes</h3><p>Learned methods show no clear advantage over a well-chosen fixed depth. The retriever matters: with SPLADE++, re-ranking only the top 20 beats re-ranking all 1,000. The oracle shows large unused headroom.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="reproduction" style="background:var(--tint)"><div class="wrap">
+<h2>Reproduction: all 184 results land on the paper's numbers</h2>
+<div class="split">
+ <div>
+  <div class="key"><span><i style="background:var(--c1);border-radius:50%"></i>Non-learned (w/o re-ranking, fixed-k, greedy-k, Surprise, oracle)</span><span><i style="background:var(--c2)"></i>Learned (BiCut, Choppy, AttnCut, MtCut)</span></div>
+  <div class="fig" id="f1"><svg role="img" aria-label="Our nDCG@10 against the paper's for 184 results"></svg></div>
+  <p class="nb">Each point is one row of the paper's Tables 1–4: a method setting and test year in one of four pipelines. The two learned outliers are the same Choppy β=2 setting on SPLADE++: once our model, once the paper's, cut at k=1 and never re-ranked.</p>
+ </div>
+ <div>
+  <div class="ruled">
+   <div class="r h"><span>Check, nDCG@10</span><span>DL19</span><span>DL20</span></div>
+   <div class="r"><span>BM25, no re-ranking</span><b>.506</b><span>.480</span></div>
+   <div class="r"><span>SPLADE++, no re-ranking</span><b>.731</b><span>.720</span></div>
+   <div class="r"><span>RepLLaMA, no re-ranking</span><b>.738</b><span>.719</span></div>
+   <div class="r"><span>BM25 → RankLLaMA, all 1000</span><b>.747</b><span>.762</span></div>
+   <div class="r"><span>SPLADE++ → RankLLaMA, all</span><b>.768</b><span>.768</span></div>
+   <div class="r"><span>RepLLaMA → RankLLaMA, all</span><b>.763</b><span>.768</span></div>
+   <div class="r"><span>BM25 → MonoT5, all</span><b>.730</b><span>.713</span></div>
+   <div class="r"><span>BM25 → RankLLaMA oracle</span><b>.785</b><span>.804</span></div>
+   <div class="r"><span>SPLADE++ → RankLLaMA oracle</span><b>.810</b><span>.820</span></div>
+  </div>
+  <p class="nb" style="margin-top:10px">All equal to the paper, except RepLLaMA DL19 (.738 vs .739, rounding).</p>
+ </div>
+</div>
+<h3 style="margin-top:26px">Gap to the paper by method family</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Family</th><th class="n">Results</th><th class="n">Mean |Δ nDCG@10|</th><th class="n">Max |Δ|</th><th class="n">Identical</th></tr></thead><tbody id="fam"></tbody></table></div>
+<p class="nb" style="margin-top:10px"><b>How results are counted.</b> We compare against the rows the paper prints. Each of its 4 tables (one per pipeline) has 2 test years, giving 8 table–year pairs, and each pair has 23 rows: w/o re-ranking (1), fixed-k at 10, 20, 100, 200 and 1000 (5), Surprise (1), greedy-k at β = 0, 1, 2 (3), the four learned methods at three settings each (12) and the oracle (1). Surprise and the oracle do not depend on β, so the paper lists each once per pair. 8 × 23 = 184: 88 non-learned and 96 learned. Not reproduced: the 6 LeCut rows of the RepLLaMA table, the latency column, and Robust04, which appears only in the authors' GitHub README, not in the paper.</p>
+<p class="nb">Scoring the paper's own per-query cut-offs against our labels reproduces its published numbers exactly, so our labels equal the authors'. Every remaining gap comes from model training. Notebooks: <a href="https://www.kaggle.com/code/anhdung147/rlt-rankllama">RankLLaMA A</a> (results in v4), <a href="https://www.kaggle.com/code/anhdung147/rlt-rankllama-b">RankLLaMA B</a>, <a href="https://www.kaggle.com/code/anhdung147/rlt-monot5">MonoT5</a>, <a href="https://www.kaggle.com/code/anhdung147/rlt-features">features</a>, <a href="https://www.kaggle.com/code/anhdung147/rlt-train2">RLT training</a>, <a href="https://www.kaggle.com/code/anhdung147/rlt-bicut">BiCut</a>.</p>
+<h3 style="margin-top:26px">What we had to fix before the code would run</h3>
+<p>These are problems with the released code and data, not with the paper's method. Pinned packages and data sources have changed since publication, so the pipeline failed before producing any number:</p>
+<ul>
+ <li>The SPLADE++ index is missing from the pinned pyserini.</li>
+ <li>gensim 3.2 no longer installs.</li>
+ <li>The Hugging Face splits are gone.</li>
+ <li>The label script crashes on nDCG@10.</li>
+ <li>Feature building needs 45–60 GB of RAM.</li>
+</ul>
+<p>We kept upstream untouched as a pinned submodule. On top of it we added 3 small patches, a low-memory feature builder, a GPU MonoT5 scorer and the Kaggle jobs. All of them produce the same outputs as the original pipeline.</p>
+</div></section>
+
+<section class="band" id="limitations"><div class="wrap">
+<h2>Two limitations of the paper, and one study beyond it</h2>
+<p class="lead">Each item follows the same chain: what is wrong, the evidence, the fix we proposed, and what happened when we built it in. For evidence we used the reproduction, a shift to other retrievers' result lists (we did not test other collections), and direct proof from code or controlled runs.</p>
+
+<article class="lim" id="l2">
+<h3>1. Learned cut-offs swing with the random seed</h3>
+<div class="chain">
+ <section><h4>Limitation</h4><p>Learned methods train on 43 or 54 queries, and the paper reports one run per setting.</p></section>
+ <section><h4>How we found it</h4><p>Reproduction: identical labels, yet learned results differ by up to 0.044, with mirrored collapses to k=1. Proof: we retrained Choppy, AttnCut and MtCut at β = 0, 1, 2 on 2 retrievers, testing on each year, with 5 seeds (3 × 3 × 2 × 2 × 5 = 180 runs).</p></section>
+ <section><h4>Proposed improvement</h4><p>Treat a single run as one sample: report mean ± std over seeds, and judge differences against seed noise (±2σ ≈ 0.014).</p></section>
+ <section><h4>Integrated and result</h4><p>Seeded runs and a multi-seed summary built into the pipeline. Seed std is 0.007 nDCG@10 (range up to 0.050) and 144 passages of cost. A setting is 1 retriever × 1 test year × 1 β, so there are 2 × 2 × 3 = 12; in each we compare the 3 methods. In 7 of the 12, which method scores best depends on the seed.</p></section>
+</div>
+<p class="nb"><b>Planned: 5 more seeds.</b> Five seeds are enough to show the spread but give a rough estimate of it. We will add seeds 5–9 with the same 36 configurations (180 more runs, the same jobs as the <a href="https://www.kaggle.com/code/anhdung147/rlt-e1-gpu-a">rlt-e1-gpu</a> notebooks, about three T4 sessions). Then we will recompute the std, the noise band and the 7-of-12 count on 10 seeds. Not run yet.</p>
+<div class="res">
+ <div><div class="key"><span><i style="background:var(--c1);border-radius:50%"></i>Choppy</span><span><i style="background:var(--c2)"></i>AttnCut</span><span><i style="background:var(--c3)"></i>MtCut</span><span><i style="background:var(--ink);height:3px;vertical-align:3px"></i>mean of 5 seeds</span></div>
+ <div class="cols" id="f2" style="gap:6px 20px"></div></div>
+ <div><p><b>Quality is stable where cost is not.</b> On SPLADE++, AttnCut's nDCG@10 barely moves (std 0.002) while its average depth swings by ±329 passages. A seed can multiply re-ranking cost unseen in the quality numbers.</p><p>Choppy is the least stable: at β≥1 some seeds never re-rank. This explains our two largest reproduction gaps.</p><p class="nb">Notebooks: <a href="https://www.kaggle.com/code/anhdung147/rlt-e1-gpu-a">seeds 42, 1</a> · <a href="https://www.kaggle.com/code/anhdung147/rlt-e1-gpu-b">seeds 2, 3</a> · <a href="https://www.kaggle.com/code/anhdung147/rlt-e1-gpu-c">seed 4</a></p></div>
+</div>
+</article>
+
+
+<article class="lim" id="l4">
+<h3>2. The cut-off is chosen without any re-ranker signal</h3>
+<div class="chain">
+ <section><h4>Limitation</h4><p>All features come from the first stage (score, length, term and neighbour similarity). Nothing estimates how much the re-ranker would reorder the list. The paper names this as future work, and we tested it.</p></section>
+ <section><h4>How we found it</h4><p>Reproduction: on BM25 the oracle reaches .785 while no method exceeds .747, and cost swings widely at stable quality. Proof from code: the feature list in the training loader.</p></section>
+ <section><h4>Proposed improvement</h4><p>Add a cheap cross-encoder score (MonoT5, 220M) as an extra feature, and count its cost: scoring 1,000 passages ≈ RankLLaMA on 124.</p></section>
+ <section><h4>Integrated and result</h4><p>An opt-in extra-feature hook in the loader, 108 runs. <b>It does not improve quality.</b> The mean nDCG@10 change is about 0: 7 of 54 settings gain more than seed noise and 8 lose more. Cost falls by more than MonoT5's own cost only on RepLLaMA (−142 passages on average, 9 of 18 settings, listed below).</p></section>
+</div>
+<div class="res">
+ <div><div class="key"><span><i style="background:var(--c1);border-radius:50%"></i>BM25</span><span><i style="background:var(--c2)"></i>SPLADE++</span><span><i style="background:var(--c3)"></i>RepLLaMA</span></div>
+ <div class="fig" id="f4"><svg role="img" aria-label="Change in average depth against change in nDCG@10"></svg></div></div>
+ <div><p><b>No gain in quality; a cost saving only with a dense retriever.</b> Most points sit inside the seed-noise band. With RepLLaMA the cross-encoder signal moves the cut-off earlier at equal quality. With BM25 and SPLADE++ it adds cost and noise.</p><p class="nb">Grey band: seed noise from limitation 1 (±2σ). Points left of the dashed line save more RankLLaMA work than MonoT5 costs. Notebook: <a href="https://www.kaggle.com/code/anhdung147/rlt-e4">rlt-e4</a></p></div>
+</div>
+<h4 style="margin:22px 0 6px;font-size:15px">The 9 RepLLaMA settings where the feature saves more than it costs</h4>
+<p class="nb">RepLLaMA has 18 settings: 3 methods (Choppy, AttnCut, MtCut) × 3 values of β × 2 test years. A setting counts as a saving when adding the MonoT5 feature lowers the average cut-off by more than 124 passages, the RankLLaMA work that scoring 1,000 passages with MonoT5 costs.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Method</th><th class="n">β</th><th>Test year</th><th class="n">Δ avg. k</th><th class="n">Δ nDCG@10</th></tr></thead><tbody><tr><td>AttnCut</td><td class="n">0</td><td>DL19</td><td class="n">−304</td><td class="n">+0.003</td></tr><tr><td>AttnCut</td><td class="n">0</td><td>DL20</td><td class="n">−420</td><td class="n">−0.005</td></tr><tr><td>AttnCut</td><td class="n">1</td><td>DL19</td><td class="n">−292</td><td class="n">−0.001</td></tr><tr><td>AttnCut</td><td class="n">1</td><td>DL20</td><td class="n">−274</td><td class="n">−0.004</td></tr><tr><td>AttnCut</td><td class="n">2</td><td>DL20</td><td class="n">−196</td><td class="n">−0.007</td></tr><tr><td>MtCut</td><td class="n">1</td><td>DL19</td><td class="n">−475</td><td class="n">+0.006</td></tr><tr><td>MtCut</td><td class="n">1</td><td>DL20</td><td class="n">−153</td><td class="n">+0.021</td></tr><tr><td>MtCut</td><td class="n">2</td><td>DL19</td><td class="n">−457</td><td class="n">+0.006</td></tr><tr><td>MtCut</td><td class="n">2</td><td>DL20</td><td class="n">−127</td><td class="n">+0.008</td></tr></tbody></table></div>
+<p class="nb" style="margin-top:10px">AttnCut saves in 5 of its 6 settings; the sixth (β=2, DL19) misses the break-even by 3 passages (−121). MtCut saves at β=1 and β=2 but not at β=0. Choppy never saves: its cut-off barely moves, or moves later. Quality in these 9 rows moves by −0.007 to +0.021, all within seed noise (±0.014) except MtCut β=1 on DL20. So the saving is in cost, not quality.</p>
+</article>
+
+<article class="lim" id="l3">
+<h3>Beyond the paper: cut-off models break when the retriever changes</h3>
+<p class="nb">This is not a limitation of the paper: it never claims that models transfer across retrievers. The problem is in how the RLT score feature is defined, which the paper inherits from earlier RLT work. We report it as an extra study.</p>
+<div class="chain">
+ <section><h4>Problem</h4><p>The raw retrieval score is a feature: BM25 scores of 5–30, SPLADE++ integer impacts and RepLLaMA dot products are on different scales.</p></section>
+ <section><h4>How we found it</h4><p>Proof from code: the feature loader stacks raw scores with no normalisation. Shift test: we applied models trained on one retriever to another retriever's lists, the closest we had to other data.</p></section>
+ <section><h4>Proposed improvement</h4><p>Replace the score with its per-query z-score, which keeps the shape of the score curve and drops its scale.</p></section>
+ <section><h4>Integrated and result</h4><p>BM25 → SPLADE++: gap −0.023 → +0.002 (worst −0.053 → −0.010) at lower cost. SPLADE++ → BM25 gets worse (−0.046): a strong retriever teaches cutting early.</p></section>
+</div>
+<div class="res">
+ <div class="bars" id="f3"></div>
+ <div><p><b>Normalising is necessary but not sufficient.</b> With raw scores, BM25-trained models often cut at k≈1 or k≈1000 on SPLADE++. Z-scoring removes that. The reverse direction only looked fine because it re-ranked 562 passages on average.</p><p class="nb">Gap = nDCG@10 of the transferred model minus a model trained on the test retriever; the black tick is the worst of 18 settings. Seed 42, 216 runs. Notebook: <a href="https://www.kaggle.com/code/anhdung147/rlt-e3">rlt-e3</a></p></div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notebooks" style="background:var(--tint)"><div class="wrap">
+<h2>All Kaggle notebooks are public</h2>
+<p>Each was made public with a quick save that adds an empty newest version. <b>Pick the version shown below in the version selector</b> at the top of the notebook to see its output and logs.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Notebook</th><th>What it ran</th><th>Hardware</th><th>Results in</th></tr></thead><tbody id="nbs"></tbody></table></div>
+<p class="nb" style="margin-top:10px">The input datasets stay private because they contain MS MARCO passage text.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Code, patches, results and the full written report: <a href="https://github.com/Anhdung1478/cs419-seminar">github.com/Anhdung1478/cs419-seminar</a> (branches <a href="https://github.com/Anhdung1478/cs419-seminar/tree/reproduction">reproduction</a> and <a href="https://github.com/Anhdung1478/cs419-seminar/tree/extensions">extensions</a>). Hardware: free Kaggle T4 GPUs and CPU sessions, about 23 GPU-hours in total.</p>
+</div></footer>
+
+<script>
+{
+const NB=[
+["anhdung147/rlt-features","Item features: tokenise 8.8M passages, tf-idf, doc2vec","CPU","Version 1"],
+["anhdung147/rlt-monot5","MonoT5 re-ranking, 6 runs","GPU T4×2","Version 1"],
+["anhdung147/rlt-rankllama","RankLLaMA part A: BM25 DL19/20, SPLADE++ DL20 (v1–3 were failed attempts)","GPU T4×2","Version 4"],
+["anhdung147/rlt-rankllama-b","RankLLaMA part B: RepLLaMA DL19/20, SPLADE++ DL19","GPU T4×2","Version 1"],
+["anhdung147/rlt-train2","Unsupervised RLT, Choppy, AttnCut, MtCut","GPU T4","Version 1"],
+["anhdung147/rlt-bicut","BiCut, all pipelines","CPU","Version 1"],
+["anhdung147/rlt-e1-gpu-a","Limitation 1: seeds 42 and 1","GPU T4","Version 1"],
+["anhdung147/rlt-e1-gpu-b","Limitation 1: seeds 2 and 3","GPU T4","Version 1"],
+["anhdung147/rlt-e1-gpu-c","Limitation 1: seed 4","GPU T4","Version 1"],
+["anhdung147/rlt-e3","Beyond the paper: transfer, raw vs z-scored","GPU T4","Version 1"],
+["anhdung147/rlt-e4","Limitation 2: MonoT5 feature","GPU T4","Version 1"],
+["anhdung147/rlt-train","First RLT run; crashed when checkpoints filled the disk","GPU T4","Failed"],
+["kanphm/rlt-rankllama","RankLLaMA part B on account 2; stuck in queue","GPU T4×2","Cancelled"],
+["kanphm/rlt-gpu-probe","L4 GPU availability test","GPU L4","Cancelled"],
+["kanphm/rlt-e1a","Limitation 1 on CPU, seeds 42 and 1; too slow","CPU","Cancelled"],
+["kanphm/rlt-e1b","Limitation 1 on CPU, seeds 2 and 3; too slow","CPU","Cancelled"],
+["kanphm/rlt-e1c","Limitation 1 on CPU, seed 4; too slow","CPU","Cancelled"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("nbs").innerHTML=NB.map(([r,w,h,v])=>`<tr><td data-l="Notebook"><a href="https://www.kaggle.com/code/${r}">${esc(r)}</a></td><td data-l="What it ran">${esc(w)}</td><td data-l="Hardware" style="white-space:nowrap">${esc(h)}</td><td data-l="Results in" style="white-space:nowrap">${esc(v)}</td></tr>`).join("");
+
+const C=["var(--c1)","var(--c2)","var(--c3)"];
+const mark=(x,y,sh,c,r=5)=>sh===0?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`
+ :sh===1?`<path d="M${x},${y-r-1}L${x+r+1},${y+r}L${x-r-1},${y+r}Z" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`
+ :`<rect x="${x-r+.5}" y="${y-r+.5}" width="${2*r-1}" height="${2*r-1}" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`;
+const ticks=(a,b,n)=>{const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),st=[1,2,2.5,5,10].map(m=>m*p).find(m=>m>=s);const o=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o};
+
+function scatter(svg,pts,o){
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m={l:58,r:14,t:12,b:46};
+  const x=v=>m.l+(v-o.x[0])/(o.x[1]-o.x[0])*(W-m.l-m.r),y=v=>H-m.b-(v-o.y[0])/(o.y[1]-o.y[0])*(H-m.t-m.b);
+  let s="";const xt=ticks(o.x[0],o.x[1],W<520?4:7),yt=ticks(o.y[0],o.y[1],6);
+  s+=yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${o.fy(v)}</text>`).join("");
+  s+=xt.map(v=>`<text x="${x(v)}" y="${H-m.b+18}" text-anchor="middle">${o.fx(v)}</text>`).join("");
+  if(o.band)s+=`<rect x="${m.l}" width="${W-m.l-m.r}" y="${y(o.band)}" height="${y(-o.band)-y(o.band)}" fill="var(--band)"/>`;
+  if(o.zero)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink2)"/>`;
+  if(o.diag)s+=`<line x1="${x(o.x[0])}" y1="${y(o.x[0])}" x2="${x(o.x[1])}" y2="${y(o.x[1])}" stroke="var(--ink2)" stroke-dasharray="4 4"/>`;
+  if(o.vline!=null)s+=`<line x1="${x(o.vline)}" x2="${x(o.vline)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink2)" stroke-dasharray="4 4"/><text x="${x(o.vline)-6}" y="${m.t+14}" text-anchor="end">break-even</text>`;
+  s+=pts.map(p=>mark(x(p.x),y(p.y),p.g,C[p.g])).join("");
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle">${o.xl}</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  if(o.note)s+=o.note(x,y,W);
+  svg.innerHTML=s};
+ const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+
+function strip(box,rows,title){
+ box.innerHTML=`<div><div style="font-size:14px;font-weight:600;margin-bottom:2px">${esc(title)}</div><div class="fig s"><svg role="img" aria-label="${esc(title)}"></svg></div></div>`;
+ const svg=box.querySelector("svg");const M=["choppy","attncut","mmoecut"],N=["Choppy","AttnCut","MtCut"];
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m={l:44,r:6,t:8,b:40},lo=.645,hi=.78;
+  const y=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b),gw=(W-m.l-m.r)/3,cx=(g,b)=>m.l+gw*g+gw*(b+.5)/3;
+  let s=ticks(lo,hi,4).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(2).slice(1)}</text>`).join("");
+  M.forEach((mm,g)=>{[0,1,2].forEach(b=>{const v=rows.filter(r=>r.m===mm&&r.b===b).map(r=>r.n),mu=v.reduce((a,c)=>a+c,0)/v.length,X=cx(g,b);
+   s+=v.map(n=>mark(X,y(n),g,C[g],4)).join("")+`<line x1="${X-gw/8}" x2="${X+gw/8}" y1="${y(mu)}" y2="${y(mu)}" stroke="var(--ink)" stroke-width="2.5"/>`;
+   s+=`<text x="${X}" y="${H-m.b+15}" text-anchor="middle">${W<420?b:"β"+b}</text>`});
+   s+=`<text x="${m.l+gw*(g+.5)}" y="${H-6}" text-anchor="middle" style="fill:var(--ink)">${N[g]}</text>`});
+  svg.innerHTML=s};
+ const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+
+fetch("data.json").then(r=>r.json()).then(D=>{
+ const fam=[["W/o re-ranking",r=>r.f==="none"],["Fixed-k",r=>r.f==="fixed"],["Greedy-k",r=>r.f==="greedy"],["Surprise",r=>r.f==="surprise"],["Oracle",r=>r.f==="oracle"],["BiCut",r=>r.f==="bicut"],["AttnCut",r=>r.f==="attncut"],["MtCut",r=>r.f==="mmoecut"],["Choppy",r=>r.f==="choppy"]];
+ document.getElementById("fam").innerHTML=fam.map(([n,f])=>{const d=D.rep.filter(f).map(r=>Math.abs(r.o-r.po));const mean=d.reduce((a,c)=>a+c,0)/d.length;
+  return `<tr><td data-l="Family">${n}</td><td class="n" data-l="Results">${d.length}</td><td class="n" data-l="Mean |Δ|">${mean.toFixed(3)}</td><td class="n" data-l="Max |Δ|">${Math.max(...d).toFixed(3)}</td><td class="n" data-l="Identical">${Math.round(100*d.filter(v=>v<5e-4).length/d.length)}%</td></tr>`}).join("");
+
+ const f1=document.querySelector("#f1 svg");
+ scatter(f1,D.rep.map(r=>({x:r.po,y:r.o,g:r.l})),{x:[.46,.83],y:[.46,.83],diag:1,fx:v=>v.toFixed(2),fy:v=>v.toFixed(2),xl:"Paper nDCG@10",yl:"Our nDCG@10",
+  note:(x,y,W)=>W<420?"":`<text x="${x(.62)}" y="${y(.6)+18}" text-anchor="start">ours = paper</text>`});
+
+ const f2=document.getElementById("f2");f2.innerHTML="";
+ [["BM25","DL19"],["BM25","DL20"],["SPLADE++","DL19"],["SPLADE++","DL20"]].forEach(([r,y])=>{const d=document.createElement("div");f2.appendChild(d);
+  strip(d,D.e1.filter(e=>e.r===r&&e.y===y),`${r} → RankLLaMA, test ${y}`)});
+
+ const e3=D.e3,lo=-0.13,hi=0.02,pos=v=>(v-lo)/(hi-lo)*100,kmax=600;
+ const pairs=[["BM25","SPLADE++"],["SPLADE++","BM25"]],V=[["raw","Raw scores","var(--c1)"],["zscore","Z-scored","var(--c2)"]];
+ document.getElementById("f3").innerHTML=`<div class="key"><span><i style="background:var(--c1)"></i>Raw scores</span><span><i style="background:var(--c2)"></i>Z-scored scores</span><span><i style="background:var(--ink);width:3px"></i>worst setting</span></div>`+
+  pairs.map(([a,b])=>`<h4>Train ${a} → test ${b}</h4>`+V.map(([v,n,c])=>{const r=e3.find(e=>e.tr===a&&e.te===b&&e.v===v),l=Math.min(pos(r.gap),pos(0)),w=Math.abs(pos(r.gap)-pos(0));
+   return `<div class="row"><span>${n}: gap</span><span class="trk"><span class="bar" style="left:${l}%;width:${Math.max(w,.6)}%;background:${c}"></span><span class="zero" style="left:${pos(0)}%"></span><span class="w" style="left:${pos(r.worst)}%"></span></span><span class="v">${(r.gap>=0?"+":"−")+Math.abs(r.gap).toFixed(3)}</span></div>
+   <div class="row"><span>${n}: avg. k</span><span class="trk"><span class="bar" style="left:0;width:${r.k/kmax*100}%;background:${c};opacity:.55"></span></span><span class="v">${Math.round(r.k)}</span></div>`}).join("")).join("");
+
+ const f4=document.querySelector("#f4 svg"),RI={"BM25":0,"SPLADE++":1,"RepLLaMA":2};
+ scatter(f4,D.e4.map(e=>({x:e.dk,y:e.dn,g:RI[e.r]})),{x:[-500,260],y:[-0.06,0.06],band:D.noise,zero:1,vline:-124,fx:v=>(v>0?"+":"")+v,fy:v=>(v>0?"+":"")+v.toFixed(2),
+  xl:"Change in avg. k with the MonoT5 feature",yl:"Change in nDCG@10"});
+}).catch(()=>{document.getElementById("fam").innerHTML='<tr><td colspan="5">Chart data could not be loaded.</td></tr>'});
+}
+</script>
+</body>
+</html>

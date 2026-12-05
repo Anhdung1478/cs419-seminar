@@ -1,0 +1,4 @@
+exp,seed,variant,method,param,train_ds,train_ret,test_ds,test_ret,avg_k,ndcg10,n_q
+SMOKE,42,raw,attncut,beta1,dl-19-passage,original-bm25-1000,dl-20-passage,original-bm25-1000,105.48,0.688,54
+SMOKE,42,zscore,attncut,beta1,dl-19-passage,original-bm25-1000,dl-20-passage,original-bm25-1000,150.28,0.699,54
+SMOKE,42,monot5,attncut,beta1,dl-19-passage,original-bm25-1000,dl-20-passage,original-bm25-1000,106.31,0.681,54
